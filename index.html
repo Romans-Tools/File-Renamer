@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>File Renamer (Local Only)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <h1>File Renamer <span>Local Only</span></h1>
+    <p class="sub">Preview changes first. Nothing is uploaded.</p>
+
+    <section class="panel grid">
+      <button id="pickFolder">Select Folder</button>
+      <button id="pickFiles">Select Files</button>
+      <label><input type="checkbox" id="recursive" checked /> Include subfolders</label>
+      <label>OS rules
+        <select id="osType">
+          <option value="windows">Windows</option>
+          <option value="mac">macOS</option>
+          <option value="linux" selected>Linux</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="panel grid two">
+      <label>Prefix <input id="prefix" /></label>
+      <label>Suffix <input id="suffix" /></label>
+      <label>Replace text <input id="replaceFrom" /></label>
+      <label>With <input id="replaceTo" /></label>
+      <label>Remove text <input id="removeText" /></label>
+      <label>Spaces
+        <select id="spacesMode">
+          <option value="none">No change</option>
+          <option value="hyphen">Hyphen (-)</option>
+          <option value="underscore">Underscore (_)</option>
+        </select>
+      </label>
+      <label>Capitalization
+        <select id="caseMode">
+          <option value="none">No change</option>
+          <option value="lower">lowercase</option>
+          <option value="upper">UPPERCASE</option>
+          <option value="title">Title Case</option>
+          <option value="sentence">Sentence case</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="cleanSpecial" /> Clean special characters</label>
+      <label>Date rename
+        <select id="dateMode">
+          <option value="none">No date rename</option>
+          <option value="created">Created date</option>
+          <option value="modified">Modified date</option>
+          <option value="exif">EXIF photo date</option>
+        </select>
+      </label>
+      <label>Date format <input id="dateFormat" value="YYYY-MM-DD" /></label>
+      <label>Sequential start <input id="seqStart" type="number" min="0" /></label>
+      <label>Digits <input id="seqPad" type="number" min="1" value="3" /></label>
+      <label>Sequence position
+        <select id="seqPos">
+          <option value="suffix">Suffix</option>
+          <option value="prefix">Prefix</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="panel actions">
+      <button id="previewBtn">Preview (Dry Run)</button>
+      <button id="applyBtn">Apply Safe Renames</button>
+      <label><input type="checkbox" id="saveUndo" /> Save undo map locally</label>
+      <button id="downloadUndo" disabled>Download Undo Map</button>
+    </section>
+
+    <section class="panel">
+      <h2>Preview</h2>
+      <p id="summary">No files selected.</p>
+      <table>
+        <thead><tr><th>Status</th><th>Before</th><th>After</th><th>Warning</th></tr></thead>
+        <tbody id="previewBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
